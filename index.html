@@ -1,158 +1,153 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob: https://translate.googleapis.com; object-src 'none'; base-uri 'none'">
 <title>CHARACTER STUDIO 3.0</title>
-<style>
-:root{--bg:#faf6fc;--panel:#fff;--ink:#2d2635;--muted:#796f82;--line:#eadfed;--pink:#d98bc9;--purple:#8655a7;--lav:#f3eafa;--soft:#fff7fc;--ok:#287b59;--shadow:0 12px 32px #4d28500d}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff9fd,#f4eefb);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);font-weight:650}button:hover{border-color:#c99ad2;background:#fffaff}button.primary{background:var(--purple);border-color:var(--purple);color:white}button.soft{background:var(--lav);color:#67417f;border-color:#eadcf3}button.danger{color:#a33d60}.app{min-height:100vh}.top{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:11px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#e9a7d7,#9a71c2);display:grid;place-items:center;color:#fff;font-size:20px}.brand strong{font-size:16px;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em}.top-actions{display:flex;gap:8px;align-items:center}.status-pill{font-size:11px;color:var(--ok);background:#effaf4;border:1px solid #d5efdf;padding:5px 9px;border-radius:99px}
-.shell{max-width:1600px;margin:auto;padding:18px;display:grid;grid-template-columns:220px minmax(380px,1fr) minmax(360px,440px);gap:15px;align-items:start}.sidebar,.work,.preview{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.sidebar{padding:13px;position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto}.navtitle{font-size:10px;font-weight:800;letter-spacing:.13em;color:#9a8da2;padding:8px 9px}.navbtn{width:100%;text-align:left;border:0;background:transparent;padding:9px;border-radius:9px;color:#554b5d;font-weight:550;display:flex;gap:9px;align-items:center}.navbtn.active{background:var(--lav);color:#74468e;font-weight:750}.navbtn:hover{background:#fbf5fc}.navicon{width:20px;text-align:center}.side-bottom{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.work{padding:18px;min-height:calc(100vh - 102px)}.workhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}.workhead h1{font-size:20px;margin:0}.workhead p{margin:3px 0;color:var(--muted);font-size:12px}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:750;color:#766a7d}.field input,.field select,.field textarea,.search{width:100%;padding:9px 10px;border:1px solid #e4d9e8;border-radius:9px;background:#fff;color:var(--ink);outline:0}.field textarea{min-height:70px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#bd8acb;box-shadow:0 0 0 3px #a76fbb18}.subhead{margin:20px 0 10px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:#84549a;font-weight:800;letter-spacing:.04em}.hint{font-size:11px;color:var(--muted);margin:5px 0 0}.module-note{background:#fbf6fd;border:1px solid var(--line);padding:10px 12px;border-radius:10px;color:#70587b;font-size:12px;margin-bottom:14px}.checkrow{display:flex;flex-wrap:wrap;gap:8px}.check{font-size:11px;background:#fcf9fd;border:1px solid var(--line);border-radius:99px;padding:6px 9px;display:flex;align-items:center;gap:6px}.check input{accent-color:var(--purple)}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.preview{position:sticky;top:82px;padding:15px;max-height:calc(100vh - 100px);display:flex;flex-direction:column}.preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.preview h2{font-size:15px;margin:0}.live{font-size:10px;color:var(--ok);font-weight:700}.prompt{margin-top:11px;width:100%;min-height:420px;flex:1;resize:vertical;border:1px solid #e7dce9;border-radius:10px;padding:12px;background:#fdfbfe;color:#30283a;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.preview .actions button{flex:1}.tiny{font-size:10px;color:var(--muted)}.library-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}.person{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.person strong{display:block;font-size:12px}.person small{color:var(--muted);font-size:10px}.person-actions{display:flex;gap:4px}.person-actions button{padding:5px 7px;font-size:11px}.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:10px}.modalback{position:fixed;inset:0;background:#21182c66;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modalback.show{display:flex}.modal{background:#fff;border-radius:16px;padding:20px;width:min(520px,100%);box-shadow:0 20px 60px #0003}.modal h2{margin:0 0 12px;font-size:18px}.modal .field{margin:10px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#33283d;color:white;padding:10px 15px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:30}.toast.show{opacity:1}.hide{display:none!important}
-@media(max-width:1180px){.shell{grid-template-columns:190px minmax(330px,1fr)}.preview{grid-column:2;position:static;max-height:none;min-height:450px}.sidebar{grid-row:span 2}}@media(max-width:760px){.top{padding:0 12px}.top-actions .optional{display:none}.shell{display:flex;flex-direction:column;padding:10px}.sidebar{position:static;max-height:none;width:100%;display:flex;overflow:auto;gap:4px}.sidebar .navtitle,.side-bottom{display:none}.navbtn{width:auto;white-space:nowrap}.work,.preview{width:100%;min-height:0}.preview{max-height:none}.prompt{min-height:300px}.fieldgrid{grid-template-columns:1fr}}
-</style></head>
-<body><div class="app">
-<header class="top"><div class="brand"><div class="logo">✦</div><div><strong>CHARACTER STUDIO 3.0</strong><small>ЛОКАЛЬНАЯ СТУДИЯ ПЕРСОНАЖЕЙ И ПРОМПТОВ</small></div></div><div class="top-actions"><span class="status-pill">● Локальное хранение</span><button class="soft optional" id="newCharacter">＋ Новый персонаж</button><button id="exportAll">Экспорт библиотеки</button><button id="importAll">Импорт</button><input id="importFile" type="file" accept=".json,application/json" class="hide"></div></header>
-<div class="shell">
-<aside class="sidebar"><div class="navtitle">РАБОЧЕЕ ПРОСТРАНСТВО</div><button class="navbtn active" data-page="editor"><span class="navicon">✦</span>Конструктор</button><button class="navbtn" data-page="library"><span class="navicon">▣</span>Библиотека</button><button class="navbtn" data-page="history"><span class="navicon">◷</span>История промптов</button><button class="navbtn" data-page="favorites"><span class="navicon">♡</span>Избранное</button><div class="navtitle">ГЕНЕРАЦИЯ</div><button class="navbtn" data-page="batch"><span class="navicon">⚄</span>Пакетная генерация</button><button class="navbtn" data-page="templates"><span class="navicon">▤</span>Шаблоны</button><div class="side-bottom"><div class="navtitle">ДАННЫЕ</div><button class="navbtn" id="backupBtn"><span class="navicon">⇩</span>Резервная копия</button><p class="tiny">Все данные хранятся в этом браузере на вашем компьютере.</p></div></aside>
-<main class="work" id="main"></main>
-<aside class="preview"><div class="preview-head"><h2>Промпт на английском</h2><span class="live">● ОБНОВЛЯЕТСЯ АВТОМАТИЧЕСКИ</span></div><p class="tiny">Промпт обновляется автоматически при изменении настроек.</p><textarea id="prompt" class="prompt" spellcheck="false" placeholder="Настройте персонажа — промпт появится здесь..."></textarea><div class="actions"><button class="primary" id="copyPrompt">⧉ Копировать текст</button><button id="savePrompt">♡ В избранное</button><button id="downloadPrompt">↓ Скачать TXT</button></div><div class="tiny" id="promptMeta">Ожидает настройки</div></aside>
-</div></div>
-<div class="modalback" id="modal"><div class="modal"><h2 id="modalTitle">Сохранить персонажа</h2><div class="field"><label>ИМЯ ПЕРСОНАЖА</label><input id="charName" placeholder="Например, Марго"></div><div class="field"><label>ЗАМЕТКА</label><textarea id="charNote" placeholder="Краткое описание или примечание"></textarea></div><div class="actions"><button class="primary" id="confirmSave">Сохранить в библиотеку</button><button id="cancelModal">Отмена</button></div></div></div><div class="toast" id="toast"></div>
-<script>
-const $=id=>document.getElementById(id);
-const STORE='characterStudio30_v1';
-const defaults={
- mode:'Ручной',module:'Весь персонаж',name:'',age:'28 years old',ethnicity:'Slavic appearance',height:'168 cm',weight:'70 kg',
- face:'Soft oval face with naturally balanced features',eyes:'Gray-green eyes',eyeShape:'Almond-shaped eyes',brows:'Naturally shaped eyebrows',nose:'Straight natural nose',lips:'Naturally full lips',skin:'Fair skin with visible natural texture, pores and subtle fine lines',skinDetails:'A few natural imperfections and realistic tonal variation',
- hair:'Long dark brown hair',hairStyle:'Loose natural hairstyle with a subtle side part',makeup:'Natural everyday makeup',expression:'Warm, relaxed expression with a subtle natural smile',
- body:'Feminine figure with realistic natural proportions',bust:'Natural proportional bust',waist:'Naturally defined waist',hips:'Balanced hips and thighs',legs:'Naturally shaped legs with realistic knees and calves',
- outfit:'Casual home outfit',top:'Soft fitted knit top',bottom:'Comfortable lounge trousers',underwear:'Tasteful everyday underwear, not visible',hosiery:'No hosiery',shoes:'Open-toe sandals',accessories:'Minimal delicate jewelry',nails:'Neat nude manicure and pedicure',
- tattoos:'No visible tattoos',piercing:'No visible piercing',personality:'Kind, sincere, confident, warm and sociable',bio:'',job:'',finances:'',routine:'',
- scene:'Cozy modern apartment interior',activity:'Relaxing naturally at home',pose:'Standing naturally, full body',camera:'Full-body shot, camera at chest height, 50mm lens, no wide-angle distortion',lighting:'Soft natural window daylight',style:'Natural candid lifestyle photography',quality:'Highly realistic photographic detail',
- must:'No extra fingers, missing fingers, fused fingers, malformed hands, extra toes, fused toes, distorted feet, melted shoe straps, floating objects, duplicated limbs, unnatural joints, pasted-on head, distorted anatomy, overexposed face, plastic skin, excessive smoothing, CGI look, 3D render appearance, watermark, text, logo or frame.',
- extra:''
-};
-let state={...defaults},page='editor',characters=[],history=[],favorites=[],templates=[],pendingPrompt='';
-const modules={
-'Весь персонаж':['identity','face','skin','hair','makeup','body','wardrobe','accessories','character','life','scene','camera','quality'],
-'Лицо':['face'],'Кожа':['skin'],'Волосы':['hair'],'Макияж':['makeup'],'Маникюр и педикюр':['nails'],'Украшения':['accessories'],'Подробная фигура':['body'],'Гардероб':['wardrobe'],'Обувь':['shoes'],'Характер':['character'],'Биография':['life'],'Работа':['life'],'Финансы':['life'],'Распорядок дня':['life'],'Генератор фотографий':['scene','camera','quality']
-};
-const groups={
-identity:['name','age','ethnicity','height','weight'],
-face:['face','eyes','eyeShape','brows','nose','lips','expression'],
-skin:['skin','skinDetails'],
-hair:['hair','hairStyle'],
-makeup:['makeup'],
-body:['body','bust','waist','hips','legs'],
-wardrobe:['outfit','top','bottom','underwear','hosiery','shoes'],
-accessories:['accessories','nails','tattoos','piercing'],
-character:['personality'],
-life:['bio','job','finances','routine'],
-scene:['scene','activity','pose'],
-camera:['camera','lighting','style'],
-quality:['quality','must','extra']
-};
-const labels={name:'Имя персонажа (необязательно)',age:'Возраст',ethnicity:'Тип внешности',height:'Рост',weight:'Вес',face:'Форма и особенности лица',eyes:'Цвет глаз',eyeShape:'Форма глаз',brows:'Брови',nose:'Нос',lips:'Губы',expression:'Выражение лица',skin:'Тон и текстура кожи',skinDetails:'Особенности кожи',hair:'Цвет и длина волос',hairStyle:'Стрижка и укладка',makeup:'Макияж',body:'Общее телосложение',bust:'Особенности груди',waist:'Талия',hips:'Бёдра и верхняя часть ног',legs:'Ноги',outfit:'Общий комплект одежды',top:'Верх',bottom:'Низ',underwear:'Нижнее бельё',hosiery:'Чулки и колготки',shoes:'Обувь',accessories:'Украшения и аксессуары',nails:'Маникюр и педикюр',tattoos:'Татуировки',piercing:'Пирсинг',personality:'Черты характера',bio:'Биография',job:'Профессия',finances:'Финансовое положение',routine:'Распорядок дня',scene:'Место действия',activity:'Ситуация / занятие',pose:'Поза',camera:'Камера и кадрирование',lighting:'Освещение',style:'Стиль фотографии',quality:'Качество изображения',must:'Исключить (Must not include)',extra:'Дополнительные пожелания'};
-const presets={
-age:['22 years old','28 years old','35 years old','42 years old','47 years old'],ethnicity:['Slavic appearance','Eastern European appearance','Nordic appearance','Mediterranean appearance','Mixed European appearance'],
-eyes:['Gray-green eyes','Blue eyes','Green eyes','Brown eyes','Hazel eyes'],hair:['Long blonde hair','Long dark brown hair','Long black hair','Shoulder-length chestnut bob','Short copper-red bob','Medium wavy auburn hair','Long light brown hair'],
-outfit:['Casual home outfit','Elegant satin dress','Fitted top and jeans','Smart office outfit','Summer dress','Black evening outfit','Yoga and fitness clothing'],shoes:['Open-toe high-heeled sandals','Elegant open-toe heels','Flat sandals','Open-toe mules','Casual sneakers','Barefoot'],
-scene:['Cozy modern apartment interior','Bright home kitchen','Minimalist photo studio','Warsaw city street','Green city park','Elegant hotel room'],pose:['Standing naturally, full body','Sitting casually','Walking naturally','Relaxed pose at home','Three-quarter portrait']
-};
-const fieldDefs={
-name:['text'],age:['select',['18 years old','22 years old','25 years old','28 years old','32 years old','35 years old','40 years old','45 years old','50 years old']],ethnicity:['select',['Slavic appearance','Eastern European appearance','Nordic appearance','Mediterranean appearance','Mixed European appearance','Random diverse appearance']],
-height:['text'],weight:['text'],face:['text'],eyes:['select',['Gray-green eyes','Blue eyes','Green eyes','Brown eyes','Hazel eyes','Dark brown eyes']],eyeShape:['select',['Almond-shaped eyes','Round eyes','Hooded eyes','Deep-set eyes','Upturned eyes','Downturned eyes']],brows:['text'],nose:['text'],lips:['text'],expression:['select',['Warm, relaxed expression with a subtle natural smile','Calm neutral expression','Confident friendly smile','Thoughtful candid expression','Playful subtle smile']],
-skin:['select',['Fair skin with visible natural texture, pores and subtle fine lines','Light skin with freckles','Warm olive skin with natural texture','Medium skin tone with natural texture','Mature skin with subtle age lines','Natural skin with mild imperfections']],skinDetails:['text'],
-hair:['select',['Long blonde hair','Long dark brown hair','Long black hair','Shoulder-length chestnut bob','Short copper-red bob','Medium wavy auburn hair','Long light brown hair','Curly dark hair']],hairStyle:['select',['Loose natural hairstyle with a subtle side part','Straight hair with a center part','Soft natural waves','Neat shoulder-length bob','Low ponytail','Casual messy bun','Layered haircut with curtain bangs']],makeup:['select',['Natural everyday makeup','Soft glam makeup','Minimal makeup, nearly bare face','Elegant evening makeup','No makeup']],
-body:['select',['Petite slim build with realistic proportions','Average build with soft natural curves','Feminine figure with realistic natural proportions','Curvy feminine build, balanced proportions','Full-figured mature body, natural proportions','Athletic build with realistic anatomy']],bust:['text'],waist:['text'],hips:['text'],legs:['text'],
-outfit:['select',['Casual home outfit','Elegant satin dress','Fitted top and jeans','Smart office outfit','Summer dress','Black evening outfit','Yoga and fitness clothing','Knit sweater and skirt']],top:['text'],bottom:['text'],underwear:['text'],hosiery:['select',['No hosiery','Sheer natural-tone stockings','Sheer black stockings','Opaque tights','Thin black tights']],shoes:['select',['Open-toe high-heeled sandals','Elegant open-toe heels','Flat sandals','Open-toe mules','Casual sneakers','Barefoot','Low-heeled sandals']],accessories:['text'],nails:['select',['Neat nude manicure and pedicure','Short natural nails','Glossy red manicure and pedicure','French manicure and pedicure','Long elegant manicure, neat pedicure']],tattoos:['text'],piercing:['text'],
-personality:['text'],bio:['textarea'],job:['text'],finances:['text'],routine:['textarea'],scene:['select',['Cozy modern apartment interior','Bright home kitchen','Minimalist photo studio','Warsaw city street','Green city park','Elegant hotel room','Office workspace','Outdoor cafe']],activity:['text'],pose:['select',['Standing naturally, full body','Sitting casually','Walking naturally','Relaxed pose at home','Three-quarter portrait','Cooking in the kitchen','Looking out of a window']],camera:['select',['Full-body shot, camera at chest height, 50mm lens, no wide-angle distortion','Three-quarter body shot, eye-level camera, 50mm lens','Portrait, eye-level camera, 85mm lens','Full-body shot, camera at solar plexus height, 50mm lens']],lighting:['select',['Soft natural window daylight','Warm late-afternoon sunlight','Neutral professional studio lighting','Soft overcast outdoor daylight','Natural indoor ambient lighting']],style:['select',['Natural candid lifestyle photography','Professional fashion editorial photography','Documentary photography','Elegant portrait photography','Realistic smartphone photo']],quality:['select',['Highly realistic photographic detail','Natural everyday photographic quality','Professional editorial photographic finish']],must:['textarea'],extra:['textarea']
-};
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
-function persist(){try{localStorage.setItem(STORE,JSON.stringify({state,characters,history,favorites,templates}))}catch(e){toast('Не удалось сохранить данные: возможно, переполнено хранилище браузера.')}}
-function load(){try{let d=JSON.parse(localStorage.getItem(STORE)||'{}');if(d.state)state={...defaults,...d.state};characters=d.characters||[];history=d.history||[];favorites=d.favorites||[];templates=d.templates||[]}catch(e){}}
-const ruOptions={
-'18 years old':'18 лет','22 years old':'22 года','25 years old':'25 лет','28 years old':'28 лет','32 years old':'32 года','35 years old':'35 лет','40 years old':'40 лет','45 years old':'45 лет','50 years old':'50 лет',
-'Slavic appearance':'Славянская внешность','Eastern European appearance':'Восточноевропейская внешность','Nordic appearance':'Североевропейская внешность','Mediterranean appearance':'Средиземноморская внешность','Mixed European appearance':'Смешанная европейская внешность','Random diverse appearance':'Случайная разнообразная внешность',
-'Gray-green eyes':'Серо-зелёные глаза','Blue eyes':'Голубые глаза','Green eyes':'Зелёные глаза','Brown eyes':'Карие глаза','Hazel eyes':'Ореховые глаза','Dark brown eyes':'Тёмно-карие глаза',
-'Almond-shaped eyes':'Миндальная форма глаз','Round eyes':'Круглые глаза','Hooded eyes':'Нависающее веко','Deep-set eyes':'Глубоко посаженные глаза','Upturned eyes':'Приподнятые внешние уголки','Downturned eyes':'Опущенные внешние уголки',
-'Warm, relaxed expression with a subtle natural smile':'Тёплое, спокойное выражение с лёгкой улыбкой','Calm neutral expression':'Спокойное нейтральное выражение','Confident friendly smile':'Уверенная дружелюбная улыбка','Thoughtful candid expression':'Задумчивое естественное выражение','Playful subtle smile':'Игривaя лёгкая улыбка',
-'Fair skin with visible natural texture, pores and subtle fine lines':'Светлая кожа с естественной текстурой, порами и мелкими морщинками','Light skin with freckles':'Светлая кожа с веснушками','Warm olive skin with natural texture':'Тёплый оливковый оттенок кожи с естественной текстурой','Medium skin tone with natural texture':'Средний оттенок кожи с естественной текстурой','Mature skin with subtle age lines':'Зрелая кожа с лёгкими возрастными линиями','Natural skin with mild imperfections':'Естественная кожа с небольшими особенностями',
-'Long blonde hair':'Длинные светлые волосы','Long dark brown hair':'Длинные тёмно-каштановые волосы','Long black hair':'Длинные чёрные волосы','Shoulder-length chestnut bob':'Каштановое каре до плеч','Short copper-red bob':'Короткое медно-рыжее каре','Medium wavy auburn hair':'Волосы средней длины с рыжеватыми волнами','Long light brown hair':'Длинные светло-каштановые волосы','Curly dark hair':'Тёмные кудрявые волосы',
-'Loose natural hairstyle with a subtle side part':'Распущенные волосы с естественным боковым пробором','Straight hair with a center part':'Прямые волосы с центральным пробором','Soft natural waves':'Мягкие естественные волны','Neat shoulder-length bob':'Аккуратное каре до плеч','Low ponytail':'Низкий хвост','Casual messy bun':'Небрежный пучок','Layered haircut with curtain bangs':'Многослойная стрижка с чёлкой-шторкой',
-'Natural everyday makeup':'Естественный повседневный макияж','Soft glam makeup':'Мягкий гламурный макияж','Minimal makeup, nearly bare face':'Минимальный макияж, почти без косметики','Elegant evening makeup':'Элегантный вечерний макияж','No makeup':'Без макияжа',
-'Petite slim build with realistic proportions':'Миниатюрное стройное телосложение','Average build with soft natural curves':'Среднее телосложение с мягкими естественными изгибами','Feminine figure with realistic natural proportions':'Женственная фигура с естественными пропорциями','Curvy feminine build, balanced proportions':'Фигуристое женственное телосложение','Full-figured mature body, natural proportions':'Зрелое тело с пышными естественными формами','Athletic build with realistic anatomy':'Спортивное телосложение с реалистичной анатомией',
-'Casual home outfit':'Повседневная домашняя одежда','Elegant satin dress':'Элегантное атласное платье','Fitted top and jeans':'Облегающий верх и джинсы','Smart office outfit':'Деловой офисный комплект','Summer dress':'Летнее платье','Black evening outfit':'Чёрный вечерний наряд','Yoga and fitness clothing':'Одежда для йоги и фитнеса','Knit sweater and skirt':'Трикотажный свитер и юбка',
-'No hosiery':'Без чулок и колготок','Sheer natural-tone stockings':'Тонкие чулки телесного цвета','Sheer black stockings':'Тонкие чёрные чулки','Opaque tights':'Плотные колготки','Thin black tights':'Тонкие чёрные колготки',
-'Open-toe high-heeled sandals':'Босоножки на высоком каблуке с открытым носком','Elegant open-toe heels':'Элегантные туфли с открытым носком','Flat sandals':'Сандалии без каблука','Open-toe mules':'Мюли с открытым носком','Casual sneakers':'Повседневные кроссовки','Barefoot':'Босиком','Low-heeled sandals':'Босоножки на низком каблуке',
-'Neat nude manicure and pedicure':'Аккуратный нюдовый маникюр и педикюр','Short natural nails':'Короткие натуральные ногти','Glossy red manicure and pedicure':'Глянцевый красный маникюр и педикюр','French manicure and pedicure':'Французский маникюр и педикюр','Long elegant manicure, neat pedicure':'Длинный элегантный маникюр, аккуратный педикюр',
-'Cozy modern apartment interior':'Уютный современный интерьер квартиры','Bright home kitchen':'Светлая домашняя кухня','Minimalist photo studio':'Минималистичная фотостудия','Warsaw city street':'Улица Варшавы','Green city park':'Зелёный городской парк','Elegant hotel room':'Элегантный гостиничный номер','Office workspace':'Рабочее офисное пространство','Outdoor cafe':'Летнее кафе',
-'Standing naturally, full body':'Естественная поза стоя, полный рост','Sitting casually':'Непринуждённая поза сидя','Walking naturally':'Естественная походка','Relaxed pose at home':'Расслабленная поза дома','Three-quarter portrait':'Портрет в три четверти','Cooking in the kitchen':'Готовит на кухне','Looking out of a window':'Смотрит в окно',
-'Full-body shot, camera at chest height, 50mm lens, no wide-angle distortion':'Полный рост, камера на уровне груди, объектив 50 мм, без широкоугольных искажений','Three-quarter body shot, eye-level camera, 50mm lens':'Кадр в три четверти, камера на уровне глаз, объектив 50 мм','Portrait, eye-level camera, 85mm lens':'Портрет, камера на уровне глаз, объектив 85 мм','Full-body shot, camera at solar plexus height, 50mm lens':'Полный рост, камера на уровне солнечного сплетения, объектив 50 мм',
-'Soft natural window daylight':'Мягкий естественный свет из окна','Warm late-afternoon sunlight':'Тёплый солнечный свет ближе к вечеру','Neutral professional studio lighting':'Нейтральное профессиональное студийное освещение','Soft overcast outdoor daylight':'Мягкий дневной свет в пасмурную погоду','Natural indoor ambient lighting':'Естественное рассеянное освещение в помещении',
-'Natural candid lifestyle photography':'Естественная повседневная фотография','Professional fashion editorial photography':'Профессиональная модная журнальная фотография','Documentary photography':'Документальная фотография','Elegant portrait photography':'Элегантная портретная фотография','Realistic smartphone photo':'Реалистичная фотография на смартфон',
-'Highly realistic photographic detail':'Максимально реалистичная фотографическая детализация','Natural everyday photographic quality':'Естественное качество повседневной фотографии','Professional editorial photographic finish':'Профессиональная журнальная обработка'
- ,
-'Soft oval face with naturally balanced features':'Мягкая овальная форма лица с гармоничными чертами',
-'Naturally shaped eyebrows':'Брови естественной формы',
-'Straight natural nose':'Прямой нос естественной формы',
-'Naturally full lips':'Естественно объёмные губы',
-'A few natural imperfections and realistic tonal variation':'Небольшие естественные несовершенства и реалистичные оттенки кожи',
-'Long dark brown hair':'Длинные тёмно-каштановые волосы',
-'Feminine figure with realistic natural proportions':'Женственная фигура с реалистичными естественными пропорциями',
-'Natural proportional bust':'Естественная грудь пропорционального размера',
-'Naturally defined waist':'Естественно выраженная талия',
-'Balanced hips and thighs':'Гармоничные бёдра и верхняя часть ног',
-'Naturally shaped legs with realistic knees and calves':'Ноги естественной формы с реалистичными коленями и икрами',
-'Soft fitted knit top':'Мягкий трикотажный топ по фигуре',
-'Comfortable lounge trousers':'Удобные домашние брюки',
-'Tasteful everyday underwear, not visible':'Повседневное бельё без акцента, не видимое под одеждой',
-'Minimal delicate jewelry':'Минималистичные изящные украшения',
-'Kind, sincere, confident, warm and sociable':'Добрая, искренняя, уверенная, душевная и общительная',
-'No visible tattoos':'Нет видимых татуировок',
-'No visible piercing':'Нет видимого пирсинга',
-'No extra fingers, missing fingers, fused fingers, malformed hands, extra toes, fused toes, distorted feet, melted shoe straps, floating objects, duplicated limbs, unnatural joints, pasted-on head, distorted anatomy, overexposed face, plastic skin, excessive smoothing, CGI look, 3D render appearance, watermark, text, logo or frame.':'Без лишних, отсутствующих или сросшихся пальцев; без деформированных кистей и стоп; без лишних или сросшихся пальцев ног; без расплавленных ремешков обуви; без парящих объектов и дублированных конечностей; без неестественных суставов и анатомических искажений; без эффекта приклеенной головы, пересвеченного лица, пластиковой кожи, чрезмерного сглаживания, CGI и 3D-рендера, водяных знаков, текста, логотипов и рамок.'
-};
-const enOptions=Object.fromEntries(Object.entries(ruOptions).map(([en,ru])=>[ru,en]));
-function fieldHTML(k){let def=fieldDefs[k]||['text'],v=state[k]??'';let control='';if(def[0]==='select')control=`<select data-key="${k}">${def[1].map(x=>`<option value="${esc(x)}" ${x===v?'selected':''}>${esc(ruOptions[x]||x)}</option>`).join('')}</select>`;else if(def[0]==='textarea')control=`<textarea data-key="${k}">${esc(ruOptions[v]||v)}</textarea>`;else control=`<input data-key="${k}" value="${esc(ruOptions[v]||v)}" placeholder="${k==='name'?'Имя или название':''}">`;return `<div class="field ${['bio','routine','must','extra'].includes(k)?'full':''}"><label>${esc(labels[k]||k)}</label>${control}</div>`}
-function groupTitle(g){return ({identity:'Идентичность персонажа',face:'Черты лица',skin:'Кожа и её особенности',hair:'Волосы',makeup:'Макияж и выражение',body:'Телосложение и пропорции',wardrobe:'Одежда и обувь',accessories:'Аксессуары и детали',character:'Характер',life:'Биография и образ жизни',scene:'Сцена и поза',camera:'Съёмка и освещение',quality:'Фотореализм и ограничения'})[g]}
-function promptText(s=state){let p=`Create a photorealistic image of a fictional adult woman${s.name?` named ${s.name}`:''}, age ${s.age}, with ${s.ethnicity}.`;
-p+=`\n\nIDENTITY AND APPEARANCE\nHeight: ${s.height}. Weight: ${s.weight}. Face: ${s.face}. ${s.eyes}, ${s.eyeShape}, ${s.brows}, ${s.nose}, ${s.lips}. Expression: ${s.expression}.`;
-p+=`\n\nSKIN AND HAIR\n${s.skin}. ${s.skinDetails}. Hair: ${s.hair}; ${s.hairStyle}. Makeup: ${s.makeup}.`;
-p+=`\n\nBODY AND ANATOMY\n${s.body}. Bust: ${s.bust}. Waist: ${s.waist}. Hips and upper legs: ${s.hips}. Legs: ${s.legs}. Preserve realistic human anatomy and natural body proportions.`;
-p+=`\n\nWARDROBE AND DETAILS\nOutfit: ${s.outfit}. Top: ${s.top}. Bottom: ${s.bottom}. Underwear: ${s.underwear}. Hosiery: ${s.hosiery}. Footwear: ${s.shoes}. Accessories: ${s.accessories}. Nails: ${s.nails}. Tattoos: ${s.tattoos}. Piercing: ${s.piercing}.`;
-p+=`\n\nCHARACTER AND LIFESTYLE\nPersonality: ${s.personality}. ${s.bio?`Biography: ${s.bio}.`:''} ${s.job?`Occupation: ${s.job}.`:''} ${s.finances?`Financial background: ${s.finances}.`:''} ${s.routine?`Daily routine: ${s.routine}.`:''}`;
-p+=`\n\nSCENE AND PHOTOGRAPHY\nLocation: ${s.scene}. Activity: ${s.activity}. Pose: ${s.pose}. ${s.camera}. Lighting: ${s.lighting}. Style: ${s.style}.`;
-p+=`\n\nREALISM REQUIREMENTS\n${s.quality}. Authentic unretouched skin texture with visible pores, fine lines, subtle natural imperfections and realistic tonal variation. Believable facial asymmetry, natural body proportions, physically plausible fabric folds and gravity, accurate shadows and lifelike photographic color. Avoid beauty-filter smoothing and artificial CGI aesthetics.`;
-p+=`\n\nANATOMICAL QUALITY CONTROL\nBoth hands, when visible, must have five distinct fingers each, including clearly visible thumbs, with natural curvature and proportions. Each visible foot must have five clearly separated toes and a natural arch. Natural knees, balanced calf-to-thigh proportions, and hands proportionate to forearms.`;
-p+=`\n\nMUST NOT INCLUDE\n${s.must}`;
-if(s.extra)p+=`\n\nADDITIONAL USER REQUIREMENTS\n${s.extra}`;
-p+=`\n\nFinal image must look like a genuine photograph of a real adult woman, not an illustration, 3D render or synthetic character.`;
-return p}
-function refreshPrompt(){let p=promptText();$('prompt').value=p;$('promptMeta').textContent=`${p.length.toLocaleString('ru-RU')} символов · автоматически обновлено`;persist()}
-function showEditor(){page='editor';setNav();let mod=state.module;let gs=modules[mod]||modules['Весь персонаж'];let html=`<div class="workhead"><div><h1>Конструктор персонажа</h1><p>Настройки сохраняются локально, английский промпт обновляется автоматически.</p></div><button class="soft" id="saveCharacter">♥ Сохранить персонажа</button></div><div class="field"><label>АКТИВНЫЙ МОДУЛЬ</label><select id="activeModule">${Object.keys(modules).map(m=>`<option ${m===mod?'selected':''}>${m}</option>`).join('')}</select></div><div class="module-note">Выбран модуль: <b>${esc(mod)}</b>. ${mod==='Весь персонаж'?'Показаны все разделы конструктора.':'Показаны настройки выбранного раздела.'}</div>`;
-for(let g of gs){html+=`<div class="subhead">${groupTitle(g)}</div><div class="fieldgrid">${groups[g].map(fieldHTML).join('')}</div>`}
-html+=`<div class="subhead">ПРОВЕРКА КАЧЕСТВА</div><div class="checkrow"><label class="check"><input type="checkbox" checked disabled> Пять пальцев на руках</label><label class="check"><input type="checkbox" checked disabled> Пять пальцев на ногах</label><label class="check"><input type="checkbox" checked disabled> Естественная анатомия</label><label class="check"><input type="checkbox" checked disabled> Реалистичная кожа</label></div><div class="actions"><button class="soft" id="randomModule">⚄ Случайно заполнить модуль</button><button id="resetModule">Сбросить модуль</button><button class="primary" id="saveCharacter2">Сохранить персонажа</button></div>`;
-$('main').innerHTML=html;$('activeModule').onchange=e=>{state.module=e.target.value;showEditor();refreshPrompt()};document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('input',e=>{state[e.target.dataset.key]=enOptions[e.target.value]||e.target.value;refreshPrompt()}));$('saveCharacter').onclick=$('saveCharacter2').onclick=openSave;$('randomModule').onclick=randomModule;$('resetModule').onclick=resetModule}
-function setNav(){document.querySelectorAll('.navbtn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page))}
-function showLibrary(){page='library';setNav();$('main').innerHTML=`<div class="workhead"><div><h1>Библиотека персонажей</h1><p>Сохранённые персонажи и их характеристики.</p></div><button class="primary" id="addChar">＋ Новый</button></div><input class="search" id="libSearch" placeholder="Поиск персонажа..."><div class="library-list" id="people"></div>`;$('addChar').onclick=()=>{state={...defaults};showEditor();refreshPrompt()};$('libSearch').oninput=renderPeople;renderPeople()}
-function renderPeople(){let q=($('libSearch')?.value||'').toLowerCase();let arr=characters.filter(c=>(c.name+' '+(c.note||'')).toLowerCase().includes(q));$('people').innerHTML=arr.length?arr.map(c=>`<div class="person"><div><strong>${esc(c.name)}</strong><small>${esc(c.note||'Персонаж')} · ${new Date(c.updated).toLocaleDateString('ru-RU')}</small></div><div class="person-actions"><button data-open="${c.id}">Открыть</button><button data-copy="${c.id}">Промпт</button><button class="danger" data-del="${c.id}">×</button></div></div>`).join(''):'<div class="empty">Библиотека пока пуста. Создайте персонажа и сохраните его.</div>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{let c=characters.find(x=>x.id===b.dataset.open);state={...defaults,...c.state};showEditor();refreshPrompt()});document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{let c=characters.find(x=>x.id===b.dataset.copy);$('prompt').value=promptText(c.state);page='editor';toast('Промпт персонажа загружен')});document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Удалить персонажа из библиотеки?')){characters=characters.filter(x=>x.id!==b.dataset.del);persist();renderPeople()}})}
-function showHistory(){page='history';setNav();$('main').innerHTML=`<div class="workhead"><div><h1>История промптов</h1><p>Последние созданные и сохранённые версии.</p></div><button id="clearHistory" class="danger">Очистить историю</button></div><div class="library-list">${history.length?history.slice().reverse().map((h,i)=>`<div class="person"><div><strong>${esc(h.name||'Без названия')}</strong><small>${new Date(h.date).toLocaleString('ru-RU')} · ${h.text.length} символов</small></div><div class="person-actions"><button data-hist="${history.length-1-i}">Открыть</button></div></div>`).join(''):'<div class="empty">История появится после создания промптов.</div>'}</div>`;$('clearHistory').onclick=()=>{if(confirm('Очистить историю?')){history=[];persist();showHistory()}};document.querySelectorAll('[data-hist]').forEach(b=>b.onclick=()=>{$('prompt').value=history[+b.dataset.hist].text;toast('Промпт загружен из истории')})}
-function showFavorites(){page='favorites';setNav();$('main').innerHTML=`<div class="workhead"><div><h1>Избранное</h1><p>Текстовые запросы, отмеченные сердечком.</p></div></div><div class="library-list">${favorites.length?favorites.slice().reverse().map((f,i)=>`<div class="person"><div><strong>${esc(f.name||'Избранный промпт')}</strong><small>${new Date(f.date).toLocaleString('ru-RU')}</small></div><div class="person-actions"><button data-fav="${favorites.length-1-i}">Открыть</button><button class="danger" data-fdel="${favorites.length-1-i}">×</button></div></div>`).join(''):'<div class="empty">Пока нет избранных промптов.</div>'}</div>`;document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{$('prompt').value=favorites[+b.dataset.fav].text;toast('Промпт загружен')});document.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>{favorites.splice(+b.dataset.fdel,1);persist();showFavorites()})}
-function showBatch(){page='batch';setNav();$('main').innerHTML=`<div class="workhead"><div><h1>Пакетная генерация</h1><p>Создайте серию текстовых запросов с заданным разнообразием.</p></div></div><div class="field"><label>КОЛИЧЕСТВО ВАРИАНТОВ</label><select id="batchCount"><option>5</option><option selected>10</option><option>20</option><option>50</option></select></div><div class="field" style="margin-top:12px"><label>СТЕПЕНЬ РАЗНООБРАЗИЯ</label><select id="batchVar"><option value="balanced">Сбалансированное разнообразие</option><option value="high">Максимальное разнообразие</option><option value="subtle">Небольшие изменения</option></select></div><p class="hint">Для каждого варианта случайно меняются волосы, глаза, фигура, одежда, обувь, сцена и поза. Остальные настройки сохраняются.</p><div class="actions"><button class="primary" id="makeBatch">Создать пакет</button></div><div class="field" style="margin-top:16px"><label>РЕЗУЛЬТАТ</label><textarea id="batchResult" style="min-height:260px" placeholder="Пакет промптов появится здесь..."></textarea></div><div class="actions"><button id="copyBatch">Копировать пакет</button><button id="saveBatch">Скачать TXT</button></div>`;$('makeBatch').onclick=()=>{let n=+$('batchCount').value,vars=$('batchVar').value,keys=vars==='subtle'?['hair','outfit','scene']:Object.keys(presets);let out=[];for(let i=0;i<n;i++){let s={...state};for(let k of keys){if(presets[k])s[k]=presets[k][Math.floor(Math.random()*presets[k].length)]}if(vars==='high'){s.age=presets.age[Math.floor(Math.random()*presets.age.length)];s.ethnicity=presets.ethnicity[Math.floor(Math.random()*presets.ethnicity.length)]}out.push(`ВАРИАНТ ${String(i+1).padStart(2,'0')}\n\n${promptText(s)}`)}$('batchResult').value=out.join('\n\n'+'='.repeat(55)+'\n\n')};$('copyBatch').onclick=()=>copyText($('batchResult').value);$('saveBatch').onclick=()=>downloadText($('batchResult').value,'character-studio-batch.txt')}
-function showTemplates(){page='templates';setNav();$('main').innerHTML=`<div class="workhead"><div><h1>Шаблоны</h1><p>Сохранённые наборы параметров для быстрого начала работы.</p></div><button class="primary" id="saveTemplate">＋ Сохранить текущие настройки</button></div><div class="library-list">${templates.length?templates.map((t,i)=>`<div class="person"><div><strong>${esc(t.name)}</strong><small>${new Date(t.date).toLocaleDateString('ru-RU')}</small></div><div class="person-actions"><button data-topen="${i}">Применить</button><button class="danger" data-tdel="${i}">×</button></div></div>`).join(''):'<div class="empty">Сохраните текущие настройки как шаблон.</div>'}</div>`;$('saveTemplate').onclick=()=>{let n=prompt('Название шаблона:','Мой шаблон');if(n){templates.push({name:n,state:{...state},date:Date.now()});persist();showTemplates();toast('Шаблон сохранён')}};document.querySelectorAll('[data-topen]').forEach(b=>b.onclick=()=>{state={...defaults,...templates[+b.dataset.topen].state};showEditor();refreshPrompt();toast('Шаблон применён')});document.querySelectorAll('[data-tdel]').forEach(b=>b.onclick=()=>{templates.splice(+b.dataset.tdel,1);persist();showTemplates()})}
-function randomModule(){let gs=modules[state.module]||modules['Весь персонаж'];let keys=[...new Set(gs.flatMap(g=>groups[g]))];keys.forEach(k=>{if(presets[k])state[k]=presets[k][Math.floor(Math.random()*presets[k].length)]});showEditor();refreshPrompt();toast('Параметры модуля случайно изменены')}
-function resetModule(){let gs=modules[state.module]||modules['Весь персонаж'];gs.flatMap(g=>groups[g]).forEach(k=>state[k]=defaults[k]);showEditor();refreshPrompt();toast('Настройки модуля сброшены')}
-function openSave(){$('charName').value=state.name||'';$('charNote').value='';$('modal').classList.add('show');$('charName').focus()}
-$('confirmSave').onclick=()=>{let name=$('charName').value.trim();if(!name){toast('Введите имя персонажа');return}state.name=name;let old=characters.find(c=>c.name.toLowerCase()===name.toLowerCase());let obj={id:old?.id||crypto.randomUUID(),name,note:$('charNote').value,state:{...state},updated:Date.now()};if(old)characters=characters.map(c=>c.id===old.id?obj:c);else characters.push(obj);persist();$('modal').classList.remove('show');refreshPrompt();toast('Персонаж сохранён в библиотеку')};
-$('cancelModal').onclick=()=>$('modal').classList.remove('show');
-function copyText(t){if(!t){toast('Нет текста для копирования');return}navigator.clipboard?.writeText(t).then(()=>toast('Скопировано в буфер обмена')).catch(()=>{let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Скопировано')})}
-function downloadText(t,name){if(!t){toast('Нет текста для сохранения');return}let a=document.createElement('a');let u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),500)}
-$('copyPrompt').onclick=()=>$('prompt').value&&copyText($('prompt').value);$('downloadPrompt').onclick=()=>downloadText($('prompt').value,'character-prompt.txt');$('savePrompt').onclick=()=>{let text=$('prompt').value;if(!text)return;favorites.push({name:state.name||'Избранный промпт',text,date:Date.now()});history.push({name:state.name,text,date:Date.now()});persist();toast('Добавлено в избранное')};
-$('prompt').addEventListener('input',()=>{history.push({name:state.name||'Промпт',text:$('prompt').value,date:Date.now()});if(history.length>100)history=history.slice(-100);persist()});
-$('newCharacter').onclick=()=>{state={...defaults};showEditor();refreshPrompt();toast('Создан новый профиль')};
-$('exportAll').onclick=$('backupBtn').onclick=()=>{let data=JSON.stringify({app:'CHARACTER STUDIO 3.0',version:3,characters,history,favorites,templates},null,2);let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=u;a.download='character-studio-library.json';a.click();URL.revokeObjectURL(u);toast('Резервная копия подготовлена')};
-$('importAll').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!confirm('Импортировать данные? Существующие записи будут объединены.'))return;characters=[...characters,...(d.characters||[])];history=[...history,...(d.history||[])];favorites=[...favorites,...(d.favorites||[])];templates=[...templates,...(d.templates||[])];persist();toast('Импорт завершён')}catch(err){toast('Не удалось прочитать JSON-файл')}e.target.value=''};
-document.querySelectorAll('.navbtn[data-page]').forEach(b=>b.onclick=()=>({editor:()=>{showEditor();refreshPrompt()},library:showLibrary,history:showHistory,favorites:showFavorites,batch:showBatch,templates:showTemplates}[b.dataset.page])());
-load();showEditor();refreshPrompt();
-</script></body></html>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">✦</div>
+      <div><strong>CHARACTER STUDIO 3.0</strong><small>ЛОКАЛЬНАЯ СТУДИЯ ПЕРСОНАЖЕЙ И ПРОМПТОВ</small></div>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill" id="dirtyPill">Новый персонаж</span>
+      <button class="soft optional" id="newCharacter">＋ Новый персонаж</button>
+      <button class="icon-btn" id="undoBtn" title="Отменить (Ctrl+Z)">↶</button>
+      <button class="icon-btn" id="redoBtn" title="Вернуть (Ctrl+Y)">↷</button>
+      <button class="icon-btn" id="themeBtn" title="Сменить тему">🌙</button>
+      <button id="exportAll">Экспорт библиотеки</button>
+      <button id="importAll">Импорт</button>
+      <input id="importFile" type="file" accept=".json,application/json" multiple class="hide">
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="navtitle">Рабочее пространство</div>
+      <button class="navbtn active" data-page="editor"><span class="navicon">✦</span>Конструктор</button>
+      <button class="navbtn" data-page="library"><span class="navicon">▣</span>Библиотека</button>
+      <button class="navbtn" data-page="history"><span class="navicon">◷</span>История промптов</button>
+      <button class="navbtn" data-page="favorites"><span class="navicon">♡</span>Избранное</button>
+      <div class="navtitle">Генерация</div>
+      <button class="navbtn" data-page="batch"><span class="navicon">⚄</span>Пакетная генерация</button>
+      <button class="navbtn" data-page="sheet"><span class="navicon">▦</span>Ракурсы и эмоции</button>
+      <button class="navbtn" data-page="group"><span class="navicon">⚭</span>Групповые сцены</button>
+      <button class="navbtn" data-page="generate"><span class="navicon">◈</span>ComfyUI генерация</button>
+      <button class="navbtn" data-page="templates"><span class="navicon">▤</span>Шаблоны</button>
+      <div class="side-bottom">
+        <div class="navtitle">Данные</div>
+        <button class="navbtn" id="backupBtn"><span class="navicon">⇩</span>Резервная копия</button>
+        <button class="navbtn" data-page="settings"><span class="navicon">⚙</span>Настройки</button>
+        <p class="tiny">Данные хранятся локально на вашем компьютере.</p>
+      </div>
+    </aside>
+
+    <main class="work" id="main"></main>
+
+    <aside class="preview">
+      <div class="preview-head"><h2>Промпт</h2><span class="live">● АВТООБНОВЛЕНИЕ</span></div>
+      <div class="preview-controls">
+        <div class="field">
+          <label for="promptFormat">Формат</label>
+          <select id="promptFormat">
+            <option value="full">Подробный</option>
+            <option value="short">Краткий</option>
+            <option value="sd">SD-теги</option>
+            <option value="mj">Midjourney</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="promptLang">Язык</label>
+          <select id="promptLang">
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+          </select>
+        </div>
+        <div class="field wide hide" id="aspectWrap">
+          <label for="mjAspect">Формат кадра (Midjourney)</label>
+          <select id="mjAspect">
+            <option value="2:3">2:3 (портрет)</option>
+            <option value="3:4">3:4</option>
+            <option value="1:1">1:1</option>
+            <option value="16:9">16:9</option>
+            <option value="9:16">9:16</option>
+          </select>
+        </div>
+      </div>
+      <textarea id="prompt" class="prompt" spellcheck="false" placeholder="Настройте персонажа — промпт появится здесь..."></textarea>
+      <div class="neg-wrap hide" id="negWrap">
+        <div class="neg-head">
+          <span>NEGATIVE PROMPT</span>
+          <span class="neg-tools">
+            <select id="negPreset" title="Пресет negative prompt"></select>
+            <button type="button" class="mini" id="copyNeg">⧉ Копировать</button>
+          </span>
+        </div>
+        <textarea id="negPrompt" class="neg" spellcheck="false" readonly></textarea>
+      </div>
+      <div class="actions">
+        <button class="primary" id="copyPrompt">⧉ Копировать</button>
+        <button id="savePrompt">♡ В избранное</button>
+        <button id="downloadPrompt">↓ TXT</button>
+      </div>
+      <div class="open-service">
+        <select id="openService" title="Открыть промпт в сервисе генерации">
+          <option value="">Открыть в генераторе…</option>
+          <option value="https://chatgpt.com/">ChatGPT</option>
+          <option value="https://gemini.google.com/app">Gemini</option>
+          <option value="https://www.midjourney.com/imagine">Midjourney</option>
+          <option value="https://fusionbrain.ai/">Kandinsky (FusionBrain)</option>
+          <option value="https://shedevrum.ai/">Шедеврум</option>
+          <option value="https://app.leonardo.ai/">Leonardo AI</option>
+          <option value="http://127.0.0.1:8188/">ComfyUI (локальный)</option>
+        </select>
+        <button id="openServiceBtn" type="button">Открыть →</button>
+      </div>
+      <div class="tiny" id="promptMeta">Ожидает настройки</div>
+    </aside>
+  </div>
+</div>
+
+<div class="modalback" id="modal">
+  <div class="modal">
+    <h2 id="modalTitle">Сохранить персонажа</h2>
+    <div class="field"><label for="charName">Имя персонажа</label><input id="charName" placeholder="Например, Марго"></div>
+    <div class="field"><label for="charNote">Заметка</label><textarea id="charNote" placeholder="Краткое описание или примечание"></textarea></div>
+    <div class="field"><label for="charTags">Теги (через запятую)</label><input id="charTags" placeholder="например: блондинка, ведьма, киберпанк"></div>
+    <div class="field"><label for="charFolder">Папка</label><input id="charFolder" list="charFolderList" placeholder="например: Ведьмы, Работа, Избранные"><datalist id="charFolderList"></datalist></div>
+    <label class="check inline"><input type="checkbox" id="charFav"> В избранные персонажи</label>
+    <div class="field">
+      <label>Картинка персонажа</label>
+      <div class="avatar-edit">
+        <img id="charAvatarPreview" class="avatar-lg hide" alt="Превью персонажа">
+        <div>
+          <input type="file" id="charAvatarFile" accept="image/*" class="hide">
+          <button type="button" id="charAvatarPick" class="soft">Выбрать файл…</button>
+          <button type="button" id="charAvatarRemove" class="mini">Убрать</button>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="confirmSave">Сохранить в библиотеку</button>
+      <button id="cancelModal">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="modalback" id="infoModal">
+  <div class="modal">
+    <h2 id="infoTitle"></h2>
+    <div id="infoBody"></div>
+    <div class="actions"><button class="primary" id="infoClose">Закрыть</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
