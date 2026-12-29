@@ -1,34 +1,55 @@
+
 {
   "name": "character-studio-30-desktop",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Офлайн настольная студия персонажей и промптов",
   "main": "main.js",
   "author": "Character Studio",
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "dist:portable": "electron-builder --win portable",
-    "dist:installer": "electron-builder --win nsis",
-    "dist:all": "electron-builder --win portable nsis"
+    "dist:portable": "electron-builder --win portable --publish never",
+    "dist:installer": "electron-builder --win nsis --publish never",
+    "dist:all": "electron-builder --win portable nsis --publish never",
+    "release:win": "electron-builder --win nsis --publish always"
   },
   "devDependencies": {
     "electron": "^35.0.0",
     "electron-builder": "^26.0.12"
   },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
   "build": {
     "appId": "local.characterstudio.desktop",
     "productName": "CHARACTER STUDIO 3.0",
-    "directories": { "output": "release" },
-    "files": ["index.html", "main.js", "package.json"],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "package.json"
+    ],
     "asar": true,
-    "win": { "target": ["portable", "nsis"] },
+    "win": {
+      "target": ["nsis"]
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "CHARACTER STUDIO 3.0"
+      "shortcutName": "CHARACTER STUDIO 3.0",
+      "artifactName": "CHARACTER-STUDIO-${version}-Setup.${ext}"
     },
-    "portable": { "artifactName": "CHARACTER-STUDIO-3.0-Portable.exe" }
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Bow1s",
+        "repo": "character-studio.-"
+      }
+    ]
   }
 }
+
