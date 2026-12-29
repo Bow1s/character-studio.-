@@ -28,7 +28,25 @@ jobs:
       - name: Run tests
         run: npm test
 
-      - name: Build and publish
-        run: npm run release:win
+      - name: Build installer
+        run: npm run dist:installer
+
+      - name: Publish GitHub release
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v$VERSION"
+          SETUP="release/CHARACTER-STUDIO-$VERSION-Setup.exe"
+          BLOCKMAP="$SETUP.blockmap"
+          test -f "$SETUP"
+          test -f "$BLOCKMAP"
+          test -f release/latest.yml
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$SETUP" "$BLOCKMAP" release/latest.yml --clobber
+            gh release edit "$TAG" --draft=false --title "CHARACTER STUDIO $VERSION" --latest
+          else
+            gh release create "$TAG" "$SETUP" "$BLOCKMAP" release/latest.yml \
+              --title "CHARACTER STUDIO $VERSION" --generate-notes --latest --verify-tag
+          fi
