@@ -13,6 +13,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const APP_SOURCE = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+const POOLS_SOURCE = fs.readFileSync(path.join(__dirname, '..', 'random-pools.js'), 'utf8');
 
 function createApp() {
   const sandbox = {
@@ -22,6 +23,7 @@ function createApp() {
     localStorage: { getItem: () => null, setItem() {} }
   };
   const ctx = vm.createContext(sandbox);
+  vm.runInContext(POOLS_SOURCE, ctx, { filename: 'random-pools.js' });
   vm.runInContext(APP_SOURCE, ctx, { filename: 'app.js' });
   return {
     run(expression) {

@@ -5,7 +5,7 @@
 /* ================================================================== */
 
 const STORE_KEY = 'characterStudio30_v1';
-const APP_VERSION = '3.1.0';
+const APP_VERSION = '3.1.1';
 const MAX_HISTORY = 100;
 const MAX_VERSIONS = 15;
 const MAX_UNDO = 80;
@@ -109,17 +109,6 @@ const labels = {
   style: 'Стиль фотографии', quality: 'Качество изображения', must: 'Исключить (Negative prompt)', extra: 'Дополнительные пожелания'
 };
 
-const presets = {
-  age: ['22 years old', '28 years old', '35 years old', '42 years old', '47 years old'],
-  ethnicity: ['Slavic appearance', 'Eastern European appearance', 'Nordic appearance', 'Mediterranean appearance', 'Mixed European appearance'],
-  eyes: ['Gray-green eyes', 'Blue eyes', 'Green eyes', 'Brown eyes', 'Hazel eyes'],
-  hair: ['Long blonde hair', 'Long dark brown hair', 'Long black hair', 'Shoulder-length chestnut bob', 'Short copper-red bob', 'Medium wavy auburn hair', 'Long light brown hair'],
-  outfit: ['Casual home outfit', 'Elegant satin dress', 'Fitted top and jeans', 'Smart office outfit', 'Summer dress', 'Black evening outfit', 'Yoga and fitness clothing'],
-  shoes: ['Open-toe high-heeled sandals', 'Elegant open-toe heels', 'Flat sandals', 'Open-toe mules', 'Casual sneakers', 'Barefoot'],
-  scene: ['Cozy modern apartment interior', 'Bright home kitchen', 'Minimalist photo studio', 'Warsaw city street', 'Green city park', 'Elegant hotel room'],
-  pose: ['Standing naturally, full body', 'Sitting casually', 'Walking naturally', 'Relaxed pose at home', 'Three-quarter portrait']
-};
-
 const fieldDefs = {
   charType: ['select', ['woman', 'man']],
   artStyle: ['select', ['photorealistic', 'anime', '3d', 'digital painting', 'cinematic']],
@@ -195,6 +184,9 @@ Object.assign(ruOptions, {
   'Spending time together, talking and laughing naturally': 'Проводят время вместе, естественно общаются и смеются'
 });
 
+/* Русские переводы значений из расширенных наборов случайной генерации */
+Object.assign(ruOptions, RANDOM_PACK.ru);
+
 const enOptions = Object.fromEntries(Object.entries(ruOptions).map(([en, ru]) => [ru, en]));
 const ALL_KEYS = Object.keys(groups).flatMap(g => groups[g]);
 
@@ -252,6 +244,171 @@ function allOptions(key) {
 
 function rand(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
+}
+
+/* ================================================================== */
+/* Random generation (expanded pools from random-pools.js)             */
+/* ================================================================== */
+
+/* Поля, которые случайная генерация никогда не меняет: стиль изображения,
+   список «исключить» (он привязан к стилю) и пожелания пользователя. */
+const RANDOM_SKIP = new Set(['artStyle', 'must', 'extra']);
+
+function randomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function ruAgeYears(n) {
+  const n10 = n % 10;
+  const n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return n + ' год';
+  if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return n + ' года';
+  return n + ' лет';
+}
+
+/* Случайный элемент списка; если возможно — не равный avoid */
+function chooseFrom(list, avoid) {
+  if (!Array.isArray(list) || !list.length) return '';
+  if (avoid === undefined || avoid === null) return rand(list);
+  const pool = list.filter(x => x !== avoid);
+  return rand(pool.length ? pool : list);
+}
+
+function genderPack(gender) {
+  return RANDOM_PACK[gender === 'man' ? 'man' : 'woman'];
+}
+
+function customOptionList(key) {
+  const list = settings && settings.customOptions && settings.customOptions[key];
+  return Array.isArray(list) ? list.filter(Boolean) : [];
+}
+
+/* Пул значений поля для пола персонажа: общий набор + гендерный набор + свои значения */
+function randomPool(key, gender) {
+  const common = RANDOM_PACK.common;
+  const gp = genderPack(gender);
+  let list;
+  if (Array.isArray(common[key])) list = common[key].slice();
+  else if (Array.isArray(gp[key]) && typeof gp[key][0] === 'string') list = gp[key].slice();
+  else list = [];
+  for (const item of customOptionList(key)) {
+    if (!list.includes(item)) list.push(item);
+  }
+  return list;
+}
+
+/* Согласованная пара «цвет и длина волос + укладка» */
+function randomHairPair(gender, prev) {
+  const gp = genderPack(gender);
+  const pairs = gp.hairPairs.map(p => p.slice());
+  for (const item of customOptionList('hair')) pairs.push([item, null]);
+  const avoid = prev ? [prev.hair, prev.hairStyle] : null;
+  let pool = pairs;
+  if (avoid) {
+    const filtered = pairs.filter(p => p[0] !== avoid[0]);
+    if (filtered.length) pool = filtered;
+  }
+  const pair = rand(pool);
+  const styles = [...new Set(gp.hairPairs.map(p => p[1]).concat(customOptionList('hairStyle')).filter(Boolean))];
+  return { hair: pair[0], hairStyle: pair[1] || chooseFrom(styles, avoid && avoid[1]) };
+}
+
+/* Согласованный комплект «образ + верх + низ» */
+function randomOutfitSet(gender, prev) {
+  const gp = genderPack(gender);
+  const sets = gp.outfitSets.map(p => p.slice());
+  for (const item of customOptionList('outfit')) sets.push([item, null, null]);
+  const avoid = prev ? [prev.outfit, prev.top, prev.bottom] : null;
+  let pool = sets;
+  if (avoid) {
+    const filtered = sets.filter(p => p[0] !== avoid[0]);
+    if (filtered.length) pool = filtered;
+  }
+  const set = rand(pool);
+  const tops = [...new Set(gp.outfitSets.map(p => p[1]).concat(customOptionList('top')).filter(Boolean))];
+  const bottoms = [...new Set(gp.outfitSets.map(p => p[2]).concat(customOptionList('bottom')).filter(Boolean))];
+  return {
+    outfit: set[0],
+    top: set[1] || chooseFrom(tops, avoid && avoid[1]),
+    bottom: set[2] || chooseFrom(bottoms, avoid && avoid[2])
+  };
+}
+
+/*
+ * Заполняет переданные ключи случайными значениями. opts.prev — предыдущее
+ * состояние (для пакетной генерации): значения подбираются отличными от него.
+ */
+function randomizeState(s, keys, opts = {}) {
+  const wanted = new Set(keys || []);
+  const prev = opts.prev || null;
+  if (wanted.has('charType')) s.charType = chooseFrom(['woman', 'man'], prev && prev.charType);
+  const gender = s.charType === 'man' ? 'man' : 'woman';
+  const gp = genderPack(gender);
+
+  if (wanted.has('name')) s.name = chooseFrom(gp.names, prev && prev.name);
+
+  if (wanted.has('age')) {
+    const maxAge = gender === 'man' ? 64 : 60;
+    let age = randomInt(18, maxAge);
+    if (prev && parseInt(prev.age, 10) === age) age = age < maxAge ? age + 1 : age - 1;
+    s.age = age + ' years old';
+    if (!ruOptions[s.age]) ruOptions[s.age] = ruAgeYears(age);
+  }
+
+  if (wanted.has('height') || wanted.has('weight')) {
+    const [minH, maxH] = gender === 'man' ? [165, 197] : [150, 181];
+    let h = randomInt(minH, maxH);
+    if (prev && parseInt(prev.height, 10) === h) h = h < maxH ? h + 1 : h - 1;
+    if (wanted.has('height')) {
+      s.height = h + ' cm';
+      if (!ruOptions[s.height]) ruOptions[s.height] = h + ' см';
+    }
+    if (wanted.has('weight')) {
+      const bmi = 18.5 + Math.random() * 10.5;
+      let w = Math.round(bmi * (h / 100) * (h / 100));
+      w = Math.max(gender === 'man' ? 55 : 43, w);
+      if (prev && parseInt(prev.weight, 10) === w) w += 1;
+      s.weight = w + ' kg';
+      if (!ruOptions[s.weight]) ruOptions[s.weight] = w + ' кг';
+    }
+  }
+
+  if (wanted.has('hair') || wanted.has('hairStyle')) {
+    const hp = randomHairPair(gender, prev);
+    s.hair = hp.hair;
+    s.hairStyle = hp.hairStyle;
+  }
+
+  if (wanted.has('outfit') || wanted.has('top') || wanted.has('bottom')) {
+    const os = randomOutfitSet(gender, prev);
+    s.outfit = os.outfit;
+    s.top = os.top;
+    s.bottom = os.bottom;
+  }
+
+  const simple = [
+    'ethnicity', 'face', 'eyes', 'eyeShape', 'brows', 'nose', 'lips', 'expression', 'skin', 'skinDetails',
+    'makeup', 'body', 'bust', 'waist', 'hips', 'legs', 'underwear', 'hosiery', 'shoes', 'accessories', 'nails',
+    'tattoos', 'piercing', 'personality', 'bio', 'job', 'finances', 'routine', 'scene', 'activity', 'pose',
+    'camera', 'lighting', 'style', 'quality'
+  ];
+  for (const key of simple) {
+    if (!wanted.has(key)) continue;
+    const pool = randomPool(key, gender);
+    if (!pool.length) continue;
+    s[key] = chooseFrom(pool, prev ? prev[key] : undefined);
+  }
+  return s;
+}
+
+/* Наборы ключей для пакетной генерации по степени разнообразия */
+function batchRandomKeys(level) {
+  if (level === 'subtle') return ['hair', 'outfit', 'scene'];
+  if (level === 'high') return ALL_KEYS.filter(k => !RANDOM_SKIP.has(k));
+  return [
+    'age', 'ethnicity', 'eyes', 'eyeShape', 'hair', 'makeup', 'body', 'bust', 'waist', 'hips', 'legs',
+    'outfit', 'shoes', 'scene', 'pose'
+  ];
 }
 
 function normalizeCharacter(c) {
@@ -394,7 +551,7 @@ function promptFullRu(s) {
   p += `\n\nКОЖА И ВОЛОСЫ\n${t(s.skin)}. ${t(s.skinDetails)}. Волосы: ${t(s.hair)}; ${t(s.hairStyle)}. Макияж: ${t(s.makeup)}.`;
   p += `\n\nТЕЛОСЛОЖЕНИЕ И АНАТОМИЯ\n${t(s.body)}. Грудь: ${t(s.bust)}. Талия: ${t(s.waist)}. Бёдра и верхняя часть ног: ${t(s.hips)}. Ноги: ${t(s.legs)}. Сохраняй реалистичную человеческую анатомию и естественные пропорции тела.`;
   p += `\n\nОДЕЖДА И ДЕТАЛИ\nОбраз: ${t(s.outfit)}. Верх: ${t(s.top)}. Низ: ${t(s.bottom)}. Нижнее бельё: ${t(s.underwear)}. Чулки и колготки: ${t(s.hosiery)}. Обувь: ${t(s.shoes)}. Украшения и аксессуары: ${t(s.accessories)}. Маникюр и педикюр: ${t(s.nails)}. Татуировки: ${t(s.tattoos)}. Пирсинг: ${t(s.piercing)}.`;
-  p += `\n\nХАРАКТЕР И ОБРАЗ ЖИЗНИ\nХарактер: ${t(s.personality)}.${s.bio ? ` Биография: ${s.bio}.` : ''}${s.job ? ` Профессия: ${t(s.job)}.` : ''}${s.finances ? ` Финансовое положение: ${t(s.finances)}.` : ''}${s.routine ? ` Распорядок дня: ${s.routine}.` : ''}`;
+  p += `\n\nХАРАКТЕР И ОБРАЗ ЖИЗНИ\nХарактер: ${t(s.personality)}.${s.bio ? ` Биография: ${t(s.bio)}.` : ''}${s.job ? ` Профессия: ${t(s.job)}.` : ''}${s.finances ? ` Финансовое положение: ${t(s.finances)}.` : ''}${s.routine ? ` Распорядок дня: ${t(s.routine)}.` : ''}`;
   p += `\n\nСЦЕНА И СЪЁМКА\nМесто действия: ${t(s.scene)}. Занятие: ${t(s.activity)}. Поза: ${t(s.pose)}. ${t(s.camera)}. Освещение: ${t(s.lighting)}. Стиль: ${t(s.style)}.`;
   p += styleBlockRu(s.artStyle);
   p += `\n\nКОНТРОЛЬ КАЧЕСТВА АНАТОМИИ\nОбе кисти, если они видны, должны иметь по пять чётко различимых пальцев с естественными пропорциями и видимыми большими пальцами. Каждая видимая стопа должна иметь пять чётко разделённых пальцев и естественный подъём. Естественные колени, сбалансированные пропорции голени и бёдер, кисти соразмерны предплечьям.`;
@@ -501,7 +658,13 @@ function negativePromptRu(s) {
 
 const ETH_TAG = {
   'Slavic appearance': 'slavic', 'Eastern European appearance': 'eastern european', 'Nordic appearance': 'nordic',
-  'Mediterranean appearance': 'mediterranean', 'Mixed European appearance': 'european', 'Random diverse appearance': 'diverse'
+  'Mediterranean appearance': 'mediterranean', 'Mixed European appearance': 'european', 'Random diverse appearance': 'diverse',
+  'Western European appearance': 'western european', 'South Asian appearance': 'south asian',
+  'East Asian appearance': 'east asian', 'Southeast Asian appearance': 'southeast asian',
+  'Middle Eastern appearance': 'middle eastern', 'North African appearance': 'north african',
+  'African appearance': 'african', 'Afro-Caribbean appearance': 'afro-caribbean',
+  'Latin American appearance': 'latin american', 'Central Asian appearance': 'central asian',
+  'Polynesian appearance': 'polynesian', 'Indigenous American appearance': 'indigenous american'
 };
 
 function tagify(value) {
@@ -771,11 +934,9 @@ function groupTitle(g) {
 
 function randomModule() {
   const gs = modules[state.module] || modules['Весь персонаж'];
-  const keys = [...new Set(gs.flatMap(g => groups[g]))];
+  const keys = [...new Set(gs.flatMap(g => groups[g]))].filter(k => !RANDOM_SKIP.has(k));
   recordUndo(null, true);
-  for (const key of keys) {
-    if (presets[key]) state[key] = rand(allOptions(key));
-  }
+  randomizeState(state, keys, { prev: clone(state) });
   showEditor();
   refreshPrompt();
   toast('Параметры модуля случайно изменены');
@@ -1402,11 +1563,11 @@ function showBatch() {
   $('main').innerHTML = `<div class="workhead"><div><h1>Пакетная генерация</h1><p>Серия промптов со случайным разнообразием или из CSV-таблицы.</p></div></div>
     <div class="fieldgrid">
       <div class="field"><label for="batchCount">Количество вариантов</label><select id="batchCount"><option>5</option><option selected>10</option><option>20</option><option>50</option></select></div>
-      <div class="field"><label for="batchVar">Степень разнообразия</label><select id="batchVar"><option value="balanced">Сбалансированное разнообразие</option><option value="high">Максимальное разнообразие</option><option value="subtle">Небольшие изменения</option></select></div>
+      <div class="field"><label for="batchVar">Степень разнообразия</label><select id="batchVar"><option value="high" selected>Максимальное разнообразие</option><option value="balanced">Сбалансированное разнообразие</option><option value="subtle">Небольшие изменения</option></select></div>
       <div class="field"><label for="batchFormat">Формат промптов</label><select id="batchFormat"><option value="full">Подробный (EN)</option><option value="short">Краткий (EN)</option><option value="sd">SD-теги</option><option value="mj">Midjourney</option></select></div>
       <div class="field"><label for="batchAspect">Формат кадра (для Midjourney)</label><select id="batchAspect"><option value="2:3">2:3</option><option value="3:4">3:4</option><option value="1:1">1:1</option><option value="16:9">16:9</option><option value="9:16">9:16</option></select></div>
     </div>
-    <p class="hint">Для случайных вариантов меняются волосы, глаза, фигура, одежда, обувь, сцена и поза. Остальные настройки остаются из конструктора. CSV-колонки: name; age; ethnicity; hair; eyes; body; outfit; shoes; scene; pose; activity; expression; job; style; lighting.</p>
+    <p class="hint">«Небольшие изменения» меняют волосы, одежду и место действия. «Сбалансированное разнообразие» — возраст, внешность, глаза, волосы, макияж, фигуру, одежду, обувь, сцену и позу. «Максимальное разнообразие» случайно меняет все параметры: пол, имя, возраст, рост, вес, черты лица, кожу, причёску, макияж, фигуру, гардероб, аксессуары, характер, биографию, работу, сцену, позу, камеру, свет, стиль и качество. Соседние варианты не повторяют друг друга. Стиль изображения, поле «Исключить» и дополнительные пожелания сохраняются из конструктора. CSV-колонки: name; age; ethnicity; hair; eyes; body; outfit; shoes; scene; pose; activity; expression; job; style; lighting.</p>
     <div class="actions">
       <button class="primary" id="makeBatch">Создать пакет</button>
       <button id="batchCsvBtn">Пакет из CSV…</button>
@@ -1422,18 +1583,14 @@ function showBatch() {
   $('makeBatch').onclick = () => {
     const n = +$('batchCount').value;
     const vars = $('batchVar').value;
-    const keys = vars === 'subtle' ? ['hair', 'outfit', 'scene'] : Object.keys(presets);
+    const keys = batchRandomKeys(vars);
     const o = opts();
     const out = [];
+    let prev = null;
     for (let i = 0; i < n; i++) {
       const s = normalizeState(state);
-      for (const k of keys) {
-        if (presets[k]) s[k] = rand(allOptions(k));
-      }
-      if (vars === 'high') {
-        s.age = rand(allOptions('age'));
-        s.ethnicity = rand(allOptions('ethnicity'));
-      }
+      randomizeState(s, keys, { prev });
+      prev = s;
       out.push({ title: s.name || '', text: buildPrompt(s, o) });
     }
     lastBatch = out;

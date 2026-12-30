@@ -1,13 +1,13 @@
 {
   "name": "character-studio-30-desktop",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Офлайн настольная студия персонажей и промптов",
   "main": "main.js",
   "author": "Character Studio",
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "test": "node --test tests/prompt.test.js tests/comfy-client.test.js",
+    "test": "node --test tests/prompt.test.js tests/comfy-client.test.js tests/random.test.js",
     "dist:portable": "electron-builder --win portable --publish never",
     "dist:installer": "electron-builder --win nsis --publish never",
     "dist:all": "electron-builder --win portable nsis --publish never",
@@ -29,6 +29,7 @@
     "files": [
       "index.html",
       "styles.css",
+      "random-pools.js",
       "app.js",
       "preload.js",
       "comfy-client.js",
