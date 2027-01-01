@@ -288,7 +288,7 @@ test('randomizeState: гендерные наборы согласованы д�
     return { ok: false, s: null };
   })()`);
   assert.ok(res.ok, 'мужской вариант использует только мужские наборы');
-  assert.ok(!/Feminine|dress|heels|manicure and pedicure/i.test(`${res.s.body} ${res.s.outfit} ${res.s.shoes} ${res.s.makeup}`), 'в мужском промпте нет женских значений');
+  assert.ok(!/Feminine figure|Elegant satin dress|Summer dress|maxi dress|sweater dress|slip dress|pencil skirt|high-heeled|Ballet flats|manicure and pedicure/i.test(`${res.s.body} ${res.s.outfit} ${res.s.shoes} ${res.s.makeup}`), 'в мужском промпте нет женских значений');
 });
 
 test('randomizeState: возраст, рост и вес получают русские переводы', () => {

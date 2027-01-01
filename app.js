@@ -305,7 +305,7 @@ function randomHairPair(gender, prev) {
   const avoid = prev ? [prev.hair, prev.hairStyle] : null;
   let pool = pairs;
   if (avoid) {
-    const filtered = pairs.filter(p => p[0] !== avoid[0]);
+    const filtered = pairs.filter(p => p[0] !== avoid[0] && (!p[1] || p[1] !== avoid[1]));
     if (filtered.length) pool = filtered;
   }
   const pair = rand(pool);
@@ -321,7 +321,7 @@ function randomOutfitSet(gender, prev) {
   const avoid = prev ? [prev.outfit, prev.top, prev.bottom] : null;
   let pool = sets;
   if (avoid) {
-    const filtered = sets.filter(p => p[0] !== avoid[0]);
+    const filtered = sets.filter(p => p[0] !== avoid[0] && (!p[1] || p[1] !== avoid[1]) && (!p[2] || p[2] !== avoid[2]));
     if (filtered.length) pool = filtered;
   }
   const set = rand(pool);
